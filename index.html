@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dane Klapper — Resume</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#fff;--bg2:#f5f5f3;--bg3:#eeecea;--text:#1a1a1a;--text2:#555;--text3:#888;--navy:#00205B;--border:#e0ddd4;--blue:#378ADD;--blue-light:#E6F1FB;--blue-dark:#0C447C;--gold:#FAEEDA;--gold-dark:#633806}
+body.dark{--bg:#1a1a1a;--bg2:#242424;--bg3:#2e2e2e;--text:#f0f0f0;--text2:#bbb;--text3:#888;--border:#333;--blue-light:#0c2340;--blue-dark:#7ab8f5;--gold:#2e2200;--gold-dark:#f5c97a}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg2);min-height:100vh;padding:2rem 1rem;transition:background 0.3s,color 0.3s;color:var(--text)}
+.page{max-width:780px;margin:0 auto;padding:2rem 1.5rem;background:var(--bg);border-radius:12px;border:0.5px solid var(--border);transition:background 0.3s,border-color 0.3s}
+.header{text-align:center;padding-bottom:1.5rem;border-bottom:2.5px solid var(--navy);margin-bottom:1.5rem;position:relative}
+.dark-toggle{position:absolute;top:0;right:0;background:none;border:0.5px solid var(--border);border-radius:20px;padding:5px 12px;font-size:12px;cursor:pointer;color:var(--text3);font-family:inherit;transition:all 0.2s}
+.dark-toggle:hover{border-color:var(--navy);color:var(--navy)}
+.name{font-size:2rem;font-weight:500;color:var(--navy);letter-spacing:0.08em}
+.tagline{font-size:13px;color:var(--blue);font-weight:500;margin-top:5px;letter-spacing:0.04em;text-transform:uppercase}
+.contact{font-size:13px;color:var(--text3);margin-top:8px;display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.contact span{display:flex;align-items:center;gap:5px}
+.contact svg{width:13px;height:13px;flex-shrink:0}
+.dl-btn{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:7px 20px;border-radius:20px;background:var(--navy);color:#fff;font-size:12px;font-weight:500;font-family:inherit;border:none;cursor:pointer;text-decoration:none;transition:opacity 0.15s}
+.dl-btn:hover{opacity:0.85}
+.dl-btn svg{width:13px;height:13px}
+.section{margin-bottom:1.75rem}
+.section-title{font-size:11px;font-weight:500;letter-spacing:0.12em;color:var(--navy);text-transform:uppercase;border-bottom:1.5px solid var(--navy);padding-bottom:4px;margin-bottom:1rem}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat-card{background:var(--bg2);border-radius:8px;padding:14px;transition:transform 0.2s,box-shadow 0.2s;cursor:default}
+.stat-card:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,32,91,0.1)}
+.stat-label{font-size:11px;color:var(--text3);margin-bottom:4px}
+.stat-val{font-size:22px;font-weight:500;color:var(--navy)}
+.stat-sub{font-size:11px;color:var(--text3);margin-top:2px}
+.badge-highlight{display:inline-flex;align-items:center;gap:5px;background:var(--gold);color:var(--gold-dark);font-size:11px;font-weight:500;padding:4px 10px;border-radius:20px;margin-top:6px}
+.timeline{position:relative;padding-left:22px}
+.tl-line{position:absolute;left:7px;top:6px;bottom:6px;width:1.5px;background:var(--border)}
+.tl-item{margin-bottom:16px;position:relative;cursor:default}
+.tl-item:last-child{margin-bottom:0}
+.tl-dot{position:absolute;left:-18px;top:4px;width:9px;height:9px;border-radius:50%;transition:transform 0.2s}
+.tl-item:hover .tl-dot{transform:scale(1.4)}
+.tl-dot.primary{background:var(--navy)}
+.tl-dot.secondary{background:#B5D4F4}
+.tl-name{font-size:13px;font-weight:500;color:var(--text)}
+.tl-sub{font-size:11px;color:var(--text3)}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.badge{font-size:11px;padding:3px 10px;border-radius:20px;background:var(--blue-light);color:var(--blue-dark);font-weight:500}
+.badge.gold{background:var(--gold);color:var(--gold-dark)}
+.courses{font-size:12px;color:var(--text3);margin-top:8px;line-height:1.6}
+.edu-card{background:var(--bg);border:0.5px solid var(--border);border-radius:12px;padding:1rem 1.25rem}
+.edu-row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px}
+.edu-school{font-weight:500;font-size:14px;color:var(--text)}
+.edu-date{font-size:13px;color:var(--text3)}
+.edu-degree{font-size:13px;color:var(--text3);font-style:italic;margin-top:2px}
+.job{margin-bottom:10px;border:0.5px solid var(--border);border-radius:10px;overflow:hidden;transition:border-color 0.2s}
+.job:hover{border-color:var(--navy)}
+.job-trigger{padding:12px 14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);transition:background 0.2s;user-select:none}
+.job-trigger:hover{background:var(--bg2)}
+.job-company{font-weight:500;font-size:14px;color:var(--text)}
+.job-meta{font-size:12px;color:var(--text3);margin-top:2px}
+.job-title-tag{font-size:12px;font-style:italic;color:var(--text3)}
+.job-chevron{font-size:12px;color:var(--text3);transition:transform 0.25s;flex-shrink:0}
+.job.open .job-chevron{transform:rotate(180deg)}
+.job-body{max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.2s}
+.job.open .job-body{max-height:400px;padding-bottom:12px}
+.bullets{list-style:none;padding:0 14px}
+.bullets li{font-size:13px;color:var(--text2);line-height:1.6;padding-left:14px;position:relative;margin-bottom:3px}
+.bullets li::before{content:"–";position:absolute;left:0;color:var(--navy)}
+.skill-cat{background:var(--bg2);border-radius:8px;padding:12px 14px;margin-bottom:10px}
+.skill-cat-label{font-size:11px;font-weight:500;color:var(--navy);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px}
+.skill-bar-row{margin-bottom:8px}
+.skill-bar-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.skill-bar-name{font-size:12px;color:var(--text)}
+.skill-bar-pct{font-size:11px;color:var(--text3)}
+.skill-track{height:5px;background:var(--border);border-radius:10px;overflow:hidden}
+.skill-fill{height:100%;border-radius:10px;background:var(--navy);width:0;transition:width 0.8s cubic-bezier(.4,0,.2,1)}
+.contact-card{background:var(--bg2);border-radius:10px;padding:1.25rem;display:flex;flex-direction:column;gap:10px}
+.contact-row{display:flex;align-items:center;gap:12px}
+.contact-icon{width:34px;height:34px;border-radius:50%;background:var(--blue-light);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-icon svg{width:14px;height:14px;stroke:var(--blue-dark)}
+.contact-detail{font-size:13px;color:var(--text)}
+.contact-detail a{color:var(--blue);text-decoration:none}
+.contact-detail a:hover{text-decoration:underline}
+.contact-btn{margin-top:6px;display:inline-flex;align-items:center;gap:6px;padding:8px 20px;border-radius:20px;background:var(--navy);color:#fff;font-size:13px;font-weight:500;text-decoration:none;border:none;cursor:pointer;font-family:inherit;transition:opacity 0.15s;align-self:flex-start}
+.contact-btn:hover{opacity:0.85}
+.tab-bar{display:flex;gap:4px;margin-bottom:1.5rem;flex-wrap:wrap}
+.tab{font-size:12px;padding:5px 14px;border-radius:20px;border:0.5px solid var(--border);background:transparent;color:var(--text3);cursor:pointer;font-family:inherit;transition:all 0.15s}
+.tab:hover{border-color:var(--navy);color:var(--navy)}
+.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.panel{display:none}
+.panel.active{display:block}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <button class="dark-toggle" id="darkBtn" onclick="toggleDark()">☾ Dark</button>
+    <div class="name">Dane Klapper</div>
+    <div class="tagline">HR Professional &amp; Psychology Graduate</div>
+    <div class="contact">
+      <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/><path d="M13.5 8c0 4-5.5 7.5-5.5 7.5S2.5 12 2.5 8a5.5 5.5 0 0 1 11 0z"/></svg>Eaton, OH 45320</span>
+      <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="12" height="9" rx="1.5"/><path d="M2 6l6 4 6-4"/></svg>dmklapper@hotmail.com</span>
+      <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h2l1 3.5-1.5 1a9 9 0 0 0 3.5 3.5L9.5 9.5 13 10.5V13a1 1 0 0 1-1 1C5 14 2 7 2 4a1 1 0 0 1 1-1z"/></svg>(937) 733-4600</span>
+    </div>
+    <a class="dl-btn" href="DaneKlapper_Harvard_Resume.docx" download>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v8M5 7l3 3 3-3M2 12h12"/></svg>
+      Download Resume
+    </a>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab active" onclick="showTab('overview',this)">Overview</button>
+    <button class="tab" onclick="showTab('education',this)">Education</button>
+    <button class="tab" onclick="showTab('experience',this)">Experience</button>
+    <button class="tab" onclick="showTab('skills',this)">Skills</button>
+    <button class="tab" onclick="showTab('contact',this)">Contact</button>
+  </div>
+
+  <div id="tab-overview" class="panel active">
+    <div class="section">
+      <div class="section-title">Profile</div>
+      <p style="font-size:13px;color:var(--text2);line-height:1.7;">Psychology undergraduate with hands-on experience in human resources, pharmacy operations, and retail. Known for strong interpersonal skills, regulatory compliance, and a commitment to ethical, people-first practice. Graduating May 2026 and seeking an HR or people-operations role.</p>
+    </div>
+    <div class="section">
+      <div class="section-title">At a glance</div>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-label">GPA</div><div class="stat-val">3.65</div><div class="stat-sub">Top of class</div></div>
+        <div class="stat-card"><div class="stat-label">Dean's List</div><div class="stat-val">6×</div><div class="badge-highlight"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 1l1.9 3.8L14 5.6l-3 2.9.7 4.1L8 10.5l-3.7 2.1.7-4.1-3-2.9 4.1-.8z"/></svg>Academic Honor</div></div>
+        <div class="stat-card"><div class="stat-label">Work experience</div><div class="stat-val">3+</div><div class="stat-sub">years across 3 roles</div></div>
+        <div class="stat-card"><div class="stat-label">Graduating</div><div class="stat-val">May '26</div><div class="stat-sub">BS Psychology</div></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">Career timeline</div>
+      <div class="timeline">
+        <div class="tl-line"></div>
+        <div class="tl-item"><div class="tl-dot primary"></div><div class="tl-name">HR Intern — Parker Hannifin</div><div class="tl-sub">May 2025 – May 2026 · Eaton, OH</div></div>
+        <div class="tl-item"><div class="tl-dot secondary"></div><div class="tl-name">Stocker Associate — Walmart</div><div class="tl-sub">May 2024 – May 2025 · Oxford, OH</div></div>
+        <div class="tl-item"><div class="tl-dot secondary"></div><div class="tl-name">Pharmacy Technician Trainee — Camden Village Pharmacy</div><div class="tl-sub">Sep 2022 – May 2024 · Camden, OH</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-education" class="panel">
+    <div class="section">
+      <div class="section-title">Education</div>
+      <div class="edu-card">
+        <div class="edu-row"><div class="edu-school">Indiana University, East Campus</div><div class="edu-date">Expected May 2026</div></div>
+        <div class="edu-degree">Bachelor of Science in Psychology · Eaton, OH</div>
+        <div class="badge-row"><span class="badge">GPA 3.65</span><span class="badge gold">Dean's List × 6</span></div>
+        <div style="margin-top:12px;border-top:0.5px solid var(--border);padding-top:10px;">
+          <div style="font-size:11px;font-weight:500;color:var(--navy);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px;">Relevant Coursework</div>
+          <div class="courses">Managing &amp; Behavior in Organizations · Psychology of Learning · Psychology of Personality · Methods of Experimental Psychology · Statistical Techniques · Life Span Developmental Psychology · Social Psychology · Abnormal Psychology · Cognitive Psychology · Biology of Mental Illness · Biology of Addictions · Biology of Suicide · Basic Human Physiology</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-experience" class="panel">
+    <div class="section">
+      <div class="section-title">Experience — click each role to expand</div>
+      <div class="job open" id="job1">
+        <div class="job-trigger" onclick="toggleJob('job1')">
+          <div><div class="job-company">Parker Hannifin</div><div class="job-meta">Eaton, OH · May 2025 – May 2026 &nbsp;·&nbsp; <span class="job-title-tag">Human Resources Intern</span></div></div>
+          <span class="job-chevron">▼</span>
+        </div>
+        <div class="job-body"><ul class="bullets">
+          <li>Managed full-cycle recruitment — job postings, screening, interviews, and onboarding</li>
+          <li>Coordinated new hire orientations and training sessions to drive engagement and compliance</li>
+          <li>Served as primary point of contact for employee relations and conflict resolution</li>
+          <li>Administered payroll, benefits, and leave programs in compliance with applicable law</li>
+          <li>Supported performance management including goal-setting, evaluations, and development plans</li>
+          <li>Leveraged Microsoft Office Suite (Excel, Teams, Outlook, Word) for data entry and reporting</li>
+        </ul></div>
+      </div>
+      <div class="job" id="job2">
+        <div class="job-trigger" onclick="toggleJob('job2')">
+          <div><div class="job-company">Walmart</div><div class="job-meta">Oxford, OH · May 2024 – May 2025 &nbsp;·&nbsp; <span class="job-title-tag">Stocker Associate</span></div></div>
+          <span class="job-chevron">▼</span>
+        </div>
+        <div class="job-body"><ul class="bullets">
+          <li>Performed inventory control — counting, stocking, and organizing merchandise</li>
+          <li>Maintained team communication and upheld standards for product display</li>
+          <li>Handled materials up to 50 lbs. with physical stamina and reliability</li>
+        </ul></div>
+      </div>
+      <div class="job" id="job3">
+        <div class="job-trigger" onclick="toggleJob('job3')">
+          <div><div class="job-company">Camden Village Pharmacy</div><div class="job-meta">Camden, OH · Sep 2022 – May 2024 &nbsp;·&nbsp; <span class="job-title-tag">Pharmacy Technician Trainee</span></div></div>
+          <span class="job-chevron">▼</span>
+        </div>
+        <div class="job-body"><ul class="bullets">
+          <li>Handled confidential patient information in strict adherence to HIPAA regulations</li>
+          <li>Collaborated with pharmacy team to deliver high-quality, timely patient care</li>
+          <li>Assisted pharmacists in managing medication inventory and stock levels</li>
+          <li>Upheld the highest standards of professionalism and ethics throughout tenure</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-skills" class="panel">
+    <div class="section">
+      <div class="section-title">Skills</div>
+      <div class="skill-cat">
+        <div class="skill-cat-label">Human Resources</div>
+        <div class="skill-bar-row"><div class="skill-bar-top"><span class="skill-bar-name">Recruitment &amp; onboarding</span><span class="skill-bar-pct">90%</span></div><div class="skill-track"><div class="skill-fill" data-width="90"></div></div></div>
+        <div class="skill-bar-row"><div class="skill-bar-top"><span class="skill-bar-name">Employee relations &amp; conflict resolution</span><span class="skill-bar-pct">85%</span></div><div class="skill-track"><div class="skill-fill" data-width="85"></div></div></div>
+        <div class="skill-bar-row"><div class="skill-bar-top"><span class="skill-bar-name">Regulatory compliance</span><span class="skill-bar-pct">80%</span></div><div class="skill-track"><div class="skill-fill" data-width="80"></div></div></div>
+        <div class="skill-bar-row"><div class="skill-bar-top"><span class="skill-bar-name">Performance management</span><span class="skill-bar-pct">75%</span></div><div class="skill-track"><div class="skill-fill" data-width="75"></div></div></div>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-label">Technical</div>
+        <div class="skill-bar-row"><div class="skill-bar-top"><span class="skill-bar-name">Microsoft Office Suite</span><span class="skill-bar-pct">90%</span></div><div class="skill-track"><div class="skill-fill" data-width="90"></div></div></div>
+        <div class="skill-bar-row"><div class="skill-bar-top"><span class="skill-bar-name">Data entry &amp; reporting</span><span class="skill-bar-pct">85%</span></div><div class="skill-track"><div class="skill-fill" data-width="85"></div></div></div>
+        <div class="skill-bar-row"><div class="skill-bar-top"><span class="skill-bar-name">Inventory management systems</span><span class="skill-bar-pct">75%</span></div><div class="skill-track"><div class="skill-fill" data-width="75"></div></div></div>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-label">Interpersonal</div>
+        <div class="skill-bar-row"><div class="skill-bar-top"><span class="skill-bar-name">Emotional intelligence</span><span class="skill-bar-pct">90%</span></div><div class="skill-track"><div class="skill-fill" data-width="90"></div></div></div>
+        <div class="skill-bar-row"><div class="skill-bar-top"><span class="skill-bar-name">Customer service</span><span class="skill-bar-pct">85%</span></div><div class="skill-track"><div class="skill-fill" data-width="85"></div></div></div>
+        <div class="skill-bar-row"><div class="skill-bar-top"><span class="skill-bar-name">HIPAA &amp; prescription processing</span><span class="skill-bar-pct">80%</span></div><div class="skill-track"><div class="skill-fill" data-width="80"></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-contact" class="panel">
+    <div class="section">
+      <div class="section-title">Get in touch</div>
+      <div class="contact-card">
+        <div class="contact-row">
+          <div class="contact-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="12" height="9" rx="1.5"/><path d="M2 6l6 4 6-4"/></svg></div>
+          <div class="contact-detail"><a href="mailto:dmklapper@hotmail.com">dmklapper@hotmail.com</a></div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h2l1 3.5-1.5 1a9 9 0 0 0 3.5 3.5L9.5 9.5 13 10.5V13a1 1 0 0 1-1 1C5 14 2 7 2 4a1 1 0 0 1 1-1z"/></svg></div>
+          <div class="contact-detail">(937) 733-4600</div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/><path d="M13.5 8c0 4-5.5 7.5-5.5 7.5S2.5 12 2.5 8a5.5 5.5 0 0 1 11 0z"/></svg></div>
+          <div class="contact-detail">Eaton, OH 45320</div>
+        </div>
+        <a class="contact-btn" href="mailto:dmklapper@hotmail.com">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="12" height="9" rx="1.5"/><path d="M2 6l6 4 6-4"/></svg>
+          Send me an email
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function showTab(name, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+  if (name === 'skills') animateBars();
+}
+function toggleJob(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+function animateBars() {
+  document.querySelectorAll('.skill-fill').forEach(el => {
+    el.style.width = el.dataset.width + '%';
+  });
+}
+function toggleDark() {
+  const isDark = document.body.classList.toggle('dark');
+  document.getElementById('darkBtn').textContent = isDark ? '☀ Light' : '☾ Dark';
+}
+</script>
+</body>
+</html>
